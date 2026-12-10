@@ -1,0 +1,53 @@
+---
+title: "Sports research digest: December 7, 2026"
+date: 2026-12-07
+description: "Hockey projection tests, goalie uncertainty and transition tactics; soccer off-ball value and context-adjusted ratings, plus ZiPS park effects."
+toc: false
+format:
+  html:
+    include-in-header:
+      text: |
+        <meta name="robots" content="noindex, nofollow">
+---
+
+Six picks: three hockey and three from other sports and methods. Each link goes to the original. The soccer Player Stat Index is an October method spotlight; the other selections appeared in late November or December. All six are publicly readable. No new public Dom Luszczyszyn or Tangotiger analysis fit this week's criteria.
+
+## Hockey
+
+### [Test NHL skater projections against a simple baseline](https://predictionengine.app/research/nhl/how-we-tested)
+
+**Prediction Engine Research · December 5 · open methods article**
+
+The authors adapted Tango's Marcel baseline to hockey and compared proposed improvements on three held-out seasons, covering 2,351 returning skater-seasons. Separately projecting ice time and per-minute production, using a hockey aging curve, and incorporating shot quality improved shots, goals or points; several plausible ideas, including a simple power-play split and team-scoring adjustment, did not pass. The combined models cut goals error by 4.0% and shots error by 6.1% against Marcel. About half of the apparent shots gain came from a league-wide fall in shot volume rather than better player ranking. The points model also builds on an intermediate model chosen after its test was seen, so its cleanest out-of-sample comparison is the reported 1.79% gain over that intermediate model. The test excludes rookies and does not predict games played.
+
+### [Shrink goalie save percentage more than a single season suggests](https://predictionengine.app/research/nhl/goalie-save-percentage)
+
+**Prediction Engine Research · December 5 · open methods article**
+
+The goalie study distinguishes within-season noise from the smaller share of skill that persists into the following season. On 246 held-out goalie-seasons, its heavily regressed Marcel forecast had a .01308 save-percentage RMSE, only 1.5% below predicting league average for everyone; that difference was not statistically clear. The estimated talent spread within a season equals luck at roughly 2,100 shots, while next-season projection calls for about 4,500 shots before a season's observed difference from league average gets half weight. That distinction is useful for any hockey WAR component built on goals saved. The estimate still mixes goalie skill with the team and shot context in front of him; screens and pre-shot passes are not controlled, and the test spans only three seasons.
+
+### [Why Quinn Hughes fills the center lane in transition](https://jhanhky.substack.com/p/quinn-hughes-transition-hack)
+
+**Jack Han · December 1 · free Hockey Tactics article**
+
+Han uses Corey Sznajder's tracked zone-exit and entry microstats, then video examples, to explain a tactical habit of offensive defensemen: after a change of possession, Hughes accelerates into the middle like a center, where he can receive the puck between defensive layers. The move depends on skating, receiving skill and a teammate covering the space he leaves. This suggests a computer-vision target more precise than a generic rush count: detect the turnover, lane fill and coverage behind the defender. The article offers examples and percentile context, not a controlled estimate of how often the tactic works or its effect on goals; the clips may select successful cases.
+
+## Other sports and methods
+
+### [Value an off-ball run through the space it creates](https://static.hudl.com/craft/performance-insights-research-stage/2026/Chasing-Shadows-Detecting-and-Valuing-Decoy-Runs-F.-Esposito-L.-Cascioli-M.-Angonese.pdf?v=1795099006)
+
+**Francesco Esposito, Lorenzo Cascioli and Maria Angonese · recent working paper**
+
+Using synchronized tracking and event data from 30 Serie A matches, the authors identify attacking runs that draw a defender away from the movement of the rest of the defensive line. They compare the defender's observed path with a path following that line, then estimate the potential value of the newly available space and how teammates could exploit it. The counterfactual framing could help hockey models credit a skater who pulls a defender out of a passing lane without touching the puck. The evaluation uses just 10 held-out matches from six top teams, and there are no ground-truth decoy-run labels, so detection is checked indirectly. The space value is modeled potential, not a measured causal goal contribution. **Preprint/working paper; peer review not established.**
+
+### [Adjust player ratings for role and opportunity](https://journals.sagepub.com/doi/10.1177/22150218261497769)
+
+**Roald A. Øien and Anders Nordahl-Hansen · October 10 · open-access Journal of Sports Analytics article**
+
+The Player Stat Index separates soccer players into 15 spatial roles using their match heatmaps, shrinks noisy action efficiencies toward role averages, and adjusts those measures for possession, team and opponent strength, venue and league. Across 1,751 matches in five European leagues, its held-out next-match association with same-role execution was positive but modest (Spearman rho .200). This is a useful blueprint for hockey player profiles that distinguish role and exposure from execution, especially for defensive actions that depend on opportunity. The adjustment omits time-varying score state and coaching effects. The authors say the rules and weights still need a frozen prospective test on later seasons and a leave-one-league-out test; a correlation of .200 is far from a complete measure of player value.
+
+### [Treat ballpark fit and playing time as separate projection questions](https://blogs.fangraphs.com/2027-zips-projections-chicago-white-sox/)
+
+**Dan Szymborski · December 7 · FanGraphs ZiPS article**
+
+Szymborski's White Sox projection illustrates how player value depends on context: he says Rate Field favors home runs and that moving the projected Chicago offense into Seattle's T-Mobile Park would cost roughly four wins of production. He also flags that ZiPS player forecasts do not know which prospects will be called up or how a club will allocate playing time, so adding depth-chart WAR totals does not produce a reliable team forecast. The park swap is a model scenario, not an observed experiment, and the playing-time warning matters when transferring this style of projection to NHL lines and roster construction.
