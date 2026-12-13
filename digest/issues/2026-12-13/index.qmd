@@ -1,0 +1,65 @@
+---
+title: "Sports research digest: December 13, 2026"
+date: 2026-12-13
+description: "Weekly notes on hockey and transferable sports research."
+toc: false
+format:
+  html:
+    include-in-header:
+      text: |
+        <meta name="robots" content="noindex, nofollow">
+---
+
+December 13, 2026. Six public reads on defensive value, scoring, projections and player evaluation. Start with Dallas’s penalty kill. Its offensive-zone time suggests a way to measure how teams defend by keeping the puck away from their own net. I couldn’t verify a recent computer vision paper for this edition.
+
+## Hockey
+
+### [NHL EDGE stats for 'Wednesday Night Hockey'](https://www.nhl.com/news/nhl-edge-stats-wednesday-night-hockey-amazon-prime-2026-27)
+
+**NHL EDGE · 2026-12-09 · public**
+
+Dallas killed 87.4% of penalties and spent 31.1% of its shorthanded time in the offensive zone. Both ranked second in the NHL. Nils Lundkvist led individual penalty killers at 44.9% offensive-zone time.
+
+**Limitation:** Zone time alone cannot separate Lundkvist’s contribution from his teammates, deployment or the opposing power play.
+
+### [NHL EDGE stats: Ullmark emerges as Vezina Trophy contender](https://www.nhl.com/news/topic/nhl-edge/nhl-edge-stats-linus-ullmark-ottawa-senators-2026-27)
+
+**NHL EDGE · 2026-12-07 · public**
+
+Linus Ullmark recorded a save percentage above .900 in 77.8% of his starts this season. Since 2021–22, he leads 70 qualifying goalies at 64.8%, ahead of Connor Hellebuyck at 63.5%.
+
+**Limitation:** The .900 cutoff ignores shot difficulty and gives a goalie the same credit for narrowly clearing the threshold as for a shutout.
+
+### [NHL EDGE stats: Gauthier joins ‘Rocket’ Richard Trophy race during goal surge](https://www.nhl.com/news/topic/nhl-edge/nhl-edge-stats-cutter-gauthier-anaheim-ducks-goal-scoring-2026-27)
+
+**NHL EDGE · 2026-11-29 · public**
+
+Cutter Gauthier scored 11 times on 49 mid-range shots, a 22.4% conversion rate. Last season he scored 18 times on 117 such shots, or 15.4%. He already ranked fourth in mid-range shot volume last season.
+
+**Limitation:** The distance category groups shots with different angles and defensive pressure. The increase cannot establish an improvement in finishing ability.
+
+## Other sports and methods
+
+### [2027 ZiPS Projections: New York Yankees](https://blogs.fangraphs.com/2027-zips-projections-new-york-yankees/)
+
+**Dan Szymborski, FanGraphs · 2026-12-11 · public**
+
+ZiPS identifies a weakness in New York’s injury replacements. The Yankees lack a group of Triple-A hitters projected to contribute between 0.5 and 1.0 WAR. That matters for a roster whose best hitter, Aaron Judge, played only 66 games in 2026.
+
+**Limitation:** The depth projections describe the current roster. They cannot account for replacements the Yankees acquire before or during the season.
+
+### [JAWS and the 2027 Hall of Fame Ballot: Mark Buehrle](https://blogs.fangraphs.com/jaws-and-the-2027-hall-of-fame-ballot-mark-buehrle/)
+
+**Jay Jaffe, FanGraphs · 2026-12-11 · public**
+
+Mark Buehrle accumulated 59.1 career WAR. His workload-adjusted peak contributed 35.8 WAR, compared with 40.7 for the average Hall of Fame starter. His S-JAWS score of 47.4 trails the Hall average of 56.8.
+
+**Limitation:** The benchmark reflects historical induction decisions. Adjusting peak workloads still leaves open how much voters should reward sustained durability.
+
+### [Tennis 128: Two Slams Are Not Enough](https://www.tennisabstract.com/blog/2026/12/10/tennis-128-two-slams-are-not-enough/)
+
+**Jeff Sackmann, Heavy Topspin · 2026-12-10 · public**
+
+Alexander Zverev won two majors in 2026 but finished 70 Elo points below his career peak. His year-end rating ranked third among his own seasons. Neither Zverev nor Elena Rybakina entered Sackmann’s all-time top 128.
+
+**Limitation:** The ranking rewards peak and year-end Elo. It gives no separate credit for winning a major beyond the rating changes those matches produce.
