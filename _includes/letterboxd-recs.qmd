@@ -5,59 +5,77 @@
   .recs-grid { overflow-x: auto; font-variant-numeric: tabular-nums; }
   .recs-row, .recs-controls {
     display: grid;
-    grid-template-columns: 48px 68px 56px minmax(145px, 1.55fr) 58px 76px minmax(90px, 1fr) minmax(95px, 1fr) minmax(125px, 1.15fr) 110px;
-    gap: 12px;
+    grid-template-columns: 52px 58px 52px minmax(0, 1.8fr) 50px 66px minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1.2fr) 90px;
+    gap: 8px;
     align-items: center;
     padding: 10px 4px;
     border-bottom: 1px solid var(--warm-divider);
     font-size: .9rem;
-    min-width: 1000px;
+    min-width: 0;
   }
   .recs-christmas .recs-row, .recs-christmas .recs-controls {
-    grid-template-columns: 48px 56px minmax(145px, 1.55fr) 58px 76px minmax(90px, 1fr) minmax(95px, 1fr) minmax(125px, 1.15fr) 110px;
-    min-width: 900px;
+    grid-template-columns: 52px 52px minmax(0, 1.8fr) 50px 66px minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1.2fr) 90px;
   }
+  .recs-row { box-sizing: border-box; height: 38px; }
+  .recs-row > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .recs-controls { color: var(--bs-secondary-color); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
-  .recs-head-cell { display: grid; min-width: 0; grid-template-rows: 1.35rem 2.25rem; align-items: center; gap: .45rem; text-align: center; }
-  .recs-controls button { appearance: none; background: none; border: 0; color: inherit; cursor: pointer; font: inherit; letter-spacing: inherit; padding: 0; text-align: center; text-transform: inherit; }
+  .recs-head-cell { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1.35rem 2.25rem; align-items: center; gap: .45rem; text-align: center; }
+  .recs-controls button { appearance: none; background: none; border: 0; color: inherit; cursor: pointer; font: inherit; letter-spacing: inherit; padding: 0; text-align: center; text-transform: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .recs-controls button:hover, .recs-controls button.active { color: var(--warm-accent); }
-  .recs-controls select, .recs-controls input { width: 100%; height: 2.25rem; background: transparent; border: 1px solid var(--warm-divider); border-radius: 0; color: inherit; font: inherit; padding: .4rem; text-align: center; }
+  .recs-controls select, .recs-controls input { box-sizing: border-box; min-width: 0; width: 100%; height: 2.25rem; background: transparent; border: 1px solid var(--warm-divider); border-radius: 0; color: inherit; font: inherit; padding: .4rem; text-align: center; }
   .recs-controls select { appearance: none; -webkit-appearance: none; background-image: none; cursor: pointer; text-align-last: center; }
   #recs-max-rank, #recs-title-search { font-size: .85rem; }
-  #recs-max-rank, #recs-min-year { appearance: textfield; -moz-appearance: textfield; }
+  #recs-max-rank, #recs-min-year, #recs-max-runtime { appearance: textfield; -moz-appearance: textfield; }
   #recs-max-rank::-webkit-inner-spin-button, #recs-max-rank::-webkit-outer-spin-button,
-  #recs-min-year::-webkit-inner-spin-button, #recs-min-year::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-  .recs-title { color: inherit; font: inherit; font-weight: 500; text-decoration: none; }
+  #recs-min-year::-webkit-inner-spin-button, #recs-min-year::-webkit-outer-spin-button,
+  #recs-max-runtime::-webkit-inner-spin-button, #recs-max-runtime::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .recs-title { display: block; color: inherit; font: inherit; font-weight: 500; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .recs-title:hover { text-decoration: underline; }
   .recs-genres, .recs-provider-list, .recs-availability, .recs-empty { color: var(--bs-secondary-color); }
   .recs-provider-list { font-size: .82rem; }
-  .recs-more-providers { display: inline; }
-  .recs-more-providers summary { display: inline; cursor: pointer; color: inherit; text-decoration: underline; text-underline-offset: .15em; }
-  .recs-more-providers summary::-webkit-details-marker { display: none; }
-  .recs-provider-overflow { display: block; margin-top: .2rem; }
   .recs-availability { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
   .recs-movement { font-size: .78rem; }
   .recs-movement.up { color: #7bd88f; }
   .recs-movement.down { color: #ff7b72; }
-  #recs-shuffle { background: transparent; border: 1px solid var(--warm-divider); color: inherit; cursor: pointer; font: inherit; padding: .25rem .6rem; }
+  #recs-shuffle, #recs-animation { background: transparent; border: 1px solid var(--warm-divider); color: inherit; cursor: pointer; font: inherit; padding: .25rem .6rem; }
   #recs-shuffle:hover, #recs-shuffle.active { color: var(--warm-accent); border-color: var(--warm-accent); }
+  @media (max-width: 900px) {
+    .recs-row, .recs-controls, .recs-christmas .recs-row, .recs-christmas .recs-controls {
+      grid-template-columns: 48px 46px minmax(0, 1.75fr) 47px 60px minmax(0, 1fr) minmax(0, 1fr) 76px;
+    }
+    .recs-row [data-label="Movement"], .recs-row [data-label="Genre"],
+    #recs-movement-head, .recs-head-cell:has([data-sort="genre"]) { display: none; }
+  }
+  @media (max-width: 640px) {
+    .recs-row, .recs-controls, .recs-christmas .recs-row, .recs-christmas .recs-controls {
+      grid-template-columns: minmax(0, 1.6fr) 38px minmax(0, .95fr) minmax(0, 1.15fr) 52px;
+      gap: 5px;
+    }
+    .recs-row [data-label="Rank"], .recs-row [data-label="Score"], .recs-row [data-label="Year"],
+    .recs-head-cell:has([data-sort="rank"]), .recs-head-cell:has([data-sort="score"]),
+    .recs-head-cell:has([data-sort="year"]) { display: none; }
+    .recs-controls select, .recs-controls input { padding: .2rem; }
+    .recs-head-cell { letter-spacing: 0; }
+    .recs-row { height: 35px; padding: 7px 4px; }
+    .recs-availability { letter-spacing: 0; }
+  }
 </style>
 
 <div id="letterboxd-recs">
 <p class="recs-note" id="recs-updated">Loading the latest recommendations…</p>
-<p class="recs-note"><button id="recs-shuffle" type="button">Shuffle</button></p>
+<p class="recs-note"><button id="recs-shuffle" type="button">Shuffle</button> <label>Animation <select id="recs-animation"><option value="">Any</option><option value="only">Only</option><option value="exclude">Exclude</option></select></label></p>
 <div class="recs-grid">
 <div class="recs-controls">
 <div class="recs-head-cell"><button class="recs-sort" data-sort="rank" data-direction="asc" type="button">Rank</button><input id="recs-max-rank" type="number" min="1" placeholder="Max" aria-label="Maximum rank"></div>
-<div class="recs-head-cell" id="recs-movement-head"><button class="recs-sort" data-sort="movement" data-direction="desc" type="button">Movement</button></div>
+<div class="recs-head-cell" id="recs-movement-head"><button class="recs-sort" data-sort="movement" data-direction="desc" type="button" aria-label="Sort by rank movement">Move</button></div>
 <div class="recs-head-cell"><button class="recs-sort" data-sort="score" data-direction="desc" type="button">Score</button></div>
 <div class="recs-head-cell"><button class="recs-sort" data-sort="title" data-direction="asc" type="button">Title</button><input id="recs-title-search" type="search" placeholder="Search title" aria-label="Search title"></div>
 <div class="recs-head-cell"><button class="recs-sort" data-sort="year" data-direction="desc" type="button">Year</button><input id="recs-min-year" type="number" placeholder="Min" aria-label="Minimum year"></div>
-<div class="recs-head-cell"><button class="recs-sort" data-sort="runtime" data-direction="asc" type="button">Runtime</button><input id="recs-max-runtime" type="number" min="1" placeholder="Max min" aria-label="Maximum runtime in minutes"></div>
-<div class="recs-head-cell"><button class="recs-sort" data-sort="language" data-direction="asc" type="button">Language</button><select id="recs-language" aria-label="Language"><option value="">All languages</option></select></div>
+<div class="recs-head-cell"><button class="recs-sort" data-sort="runtime" data-direction="asc" type="button" aria-label="Sort by runtime in minutes">Min</button><input id="recs-max-runtime" type="number" min="1" placeholder="Max" aria-label="Maximum runtime in minutes"></div>
+<div class="recs-head-cell"><button class="recs-sort" data-sort="language" data-direction="asc" type="button">Language</button><select id="recs-language" aria-label="Language"><option value="">All</option></select></div>
 <div class="recs-head-cell"><button class="recs-sort" data-sort="genre" data-direction="asc" type="button">Genre</button><select id="recs-genre" aria-label="Genre"><option value="">All genres</option></select></div>
 <div class="recs-head-cell"><button class="recs-sort" data-sort="provider" data-direction="asc" type="button">Provider</button><select id="recs-provider" aria-label="Provider"><option value="">All providers</option></select></div>
-<div class="recs-head-cell"><button class="recs-sort" data-sort="availability" data-direction="desc" type="button">Availability</button><select id="recs-availability" aria-label="Availability"><option value="">Any</option><option value="stream">Stream</option><option value="rent">Rent</option><option value="theatre">Theatres</option></select></div>
+<div class="recs-head-cell"><button class="recs-sort" data-sort="availability" data-direction="desc" type="button" aria-label="Sort by availability">Watch</button><select id="recs-availability" aria-label="Availability"><option value="">Any</option><option value="stream">Stream</option><option value="rent">Rent</option><option value="theatre">Theatres</option></select></div>
 </div>
 <div id="recs-rows"></div>
 </div>
@@ -69,6 +87,7 @@
   const updated = document.getElementById('recs-updated');
   const providerSelect = document.getElementById('recs-provider');
   const genreSelect = document.getElementById('recs-genre');
+  const animationSelect = document.getElementById('recs-animation');
   const titleSearchInput = document.getElementById('recs-title-search');
   const maxRankInput = document.getElementById('recs-max-rank');
   const minYearInput = document.getElementById('recs-min-year');
@@ -103,25 +122,43 @@
   const uniqueProviderLabels = providers => [...new Set((providers || []).map(providerLabel))];
   const streamingProviders = film => uniqueProviderLabels(film.streaming);
   const rentalProviders = film => uniqueProviderLabels(film.rentals);
-  const languages = film => String(film.languages || '').split(',').map(name => name.trim()).filter(Boolean);
+  const originalLanguage = film => film.original_language || '';
   const today = new Intl.DateTimeFormat('sv-SE', {timeZone: 'America/Vancouver'}).format(new Date());
-  const hasShowtimes = film => film.showtimes_until >= today && String(film.showtimes_url || '').startsWith('https://www.cinemaclock.com/vancouver-bc/movie-times/');
+  const showtimePrefixes = ['https://www.cinemaclock.com/vancouver-bc/movie-times/', 'https://www.cineplex.com/movie/'];
+  const hasShowtimes = film => film.showtimes_until >= today && showtimePrefixes.some(prefix => String(film.showtimes_url || '').startsWith(prefix));
   const availableProviders = (film, method) => {
     if (method === 'stream') return streamingProviders(film);
     if (method === 'rent') return rentalProviders(film);
     if (method === 'theatre') return [];
     return [...new Set([...streamingProviders(film), ...rentalProviders(film)])];
   };
-  const christmasMethod = (film, method, provider) => {
-    if (method) return method;
-    if (streamingProviders(film).some(name => !provider || name === provider)) return 'stream';
-    if (rentalProviders(film).some(name => !provider || name === provider)) return 'rent';
-    if (!provider && hasShowtimes(film)) return 'theatre';
-    return '';
+  const orderedProviders = (names, method = '') => {
+    const priorities = data.provider_priority || {};
+    const stream = priorities.stream || [], rent = priorities.rent || [];
+    const priority = uniqueProviderLabels(method === 'rent' ? [...rent, ...stream] : [...stream, ...rent]);
+    return [
+      ...priority.filter(name => names.includes(name)),
+      ...names.filter(name => !priority.includes(name)).sort((a, b) => a.localeCompare(b))
+    ];
   };
-  const availabilityType = film => {
-    return [streamingProviders(film).length ? 'stream' : '', rentalProviders(film).length ? 'rent' : '', hasShowtimes(film) ? 'theatre' : ''].filter(Boolean);
+  const viewingOption = (film, requestedMethod = '', requestedProvider = '') => {
+    const methods = requestedMethod ? [requestedMethod] : ['stream', 'rent', 'theatre'];
+    for (const method of methods) {
+      if (method === 'theatre') {
+        if (!requestedProvider && hasShowtimes(film)) return {method, provider: ''};
+        continue;
+      }
+      const names = availableProviders(film, method);
+      const provider = requestedProvider
+        ? names.find(name => name === requestedProvider)
+        : orderedProviders(names, method)[0];
+      if (provider) return {method, provider};
+    }
+    return {method: '', provider: ''};
   };
+  const filmGenres = film => (film.genres || []).map(genre => /^(animation|animated)$/i.test(genre.trim()) ? 'Animation' : genre);
+  const isAnimated = film => filmGenres(film).includes('Animation');
+  const mainGenre = film => isAnimated(film) ? 'Animation' : filmGenres(film)[0] || '';
   const movement = film => {
     if (film.previous_rank === null || film.previous_rank === undefined) {
       return christmas() ? '—' : '<span class="recs-movement">new</span>';
@@ -131,12 +168,16 @@
     return `<span class="recs-movement ${change > 0 ? 'up' : 'down'}">${change > 0 ? '↑' : '↓'}${Math.abs(change)}</span>`;
   };
   const updateSortButtons = () => {
+    const narrow = window.matchMedia('(max-width: 640px)').matches;
+    const labels = {movement: 'Move', availability: 'Watch', runtime: 'Min', language: narrow ? 'Lang' : 'Language'};
     sortButtons.forEach(button => {
       const active = button.dataset.sort === sortKey;
-      button.textContent = `${button.dataset.sort[0].toUpperCase()}${button.dataset.sort.slice(1)}${active ? ` ${sortDirection === 'asc' ? '↑' : '↓'}` : ''}`;
+      const label = labels[button.dataset.sort] || button.dataset.sort[0].toUpperCase() + button.dataset.sort.slice(1);
+      button.textContent = `${label}${active ? ` ${sortDirection === 'asc' ? '↑' : '↓'}` : ''}`;
       button.classList.toggle('active', active);
     });
   };
+  window.matchMedia('(max-width: 640px)').addEventListener('change', updateSortButtons);
   const sortValue = (film, key) => {
     if (key === 'rank') return Number(film.current_rank);
     if (key === 'movement') return film.previous_rank == null ? null : Number(film.rank_change);
@@ -147,13 +188,12 @@
     if (key === 'title') return String(film.title || '').toLowerCase();
     if (key === 'year') return Number(film.year);
     if (key === 'runtime') return film.runtime_minutes || null;
-    if (key === 'language') return film.languages || null;
-    if (key === 'genre') return (film.genres || []).join(', ').toLowerCase();
+    if (key === 'language') return originalLanguage(film) || null;
+    if (key === 'genre') return mainGenre(film).toLowerCase();
     if (key === 'provider' || key === 'availability') {
-      const method = christmas() ? christmasMethod(film, availabilitySelect.value, providerSelect.value) : availabilityType(film).join(', ');
-      if (key === 'availability') return method;
-      const names = availableProviders(film, availabilitySelect.value);
-      return names.join(', ').toLowerCase();
+      const option = viewingOption(film, availabilitySelect.value, providerSelect.value);
+      if (key === 'availability') return option.method;
+      return option.provider.toLowerCase();
     }
     return Number(film.current_rank);
   };
@@ -180,6 +220,7 @@
   const render = () => {
     if (!data) return;
     const provider = providerSelect.value, genre = genreSelect.value;
+    const animation = animationSelect.value;
     const titleQuery = titleSearchInput.value.trim().toLowerCase();
     const maxRank = Number.parseInt(maxRankInput.value, 10);
     const minYear = Number.parseInt(minYearInput.value, 10), availability = availabilitySelect.value;
@@ -187,20 +228,14 @@
     const filtered = data.films.filter(film => {
       if (titleQuery && !String(film.title || '').toLowerCase().includes(titleQuery)) return false;
       if (Number.isFinite(maxRank) && Number(film.current_rank) > maxRank) return false;
-      if (christmas()) {
-        const matches = availableProviders(film, availability);
-        if (availability === 'theatre' && !hasShowtimes(film)) return false;
-        if (availability && availability !== 'theatre' && !matches.length) return false;
-        if (provider && !matches.includes(provider)) return false;
-      } else {
-        const methods = availabilityType(film);
-        if (!methods.length || (availability && !methods.includes(availability))) return false;
-        if (provider && !availableProviders(film, availability).includes(provider)) return false;
-      }
-      if (genre && !(film.genres || []).includes(genre)) return false;
+      const option = viewingOption(film, availability, provider);
+      if ((!christmas() || availability || provider) && !option.method) return false;
+      if (genre && !filmGenres(film).includes(genre)) return false;
+      if (animation === 'only' && !isAnimated(film)) return false;
+      if (animation === 'exclude' && isAnimated(film)) return false;
       if (Number.isFinite(minYear) && film.year && film.year < minYear) return false;
       if (Number.isFinite(maxRuntime) && (!film.runtime_minutes || film.runtime_minutes > maxRuntime)) return false;
-      if (language && !languages(film).includes(language)) return false;
+      if (language && originalLanguage(film) !== language) return false;
       return true;
     });
     updated.textContent = updatedLabel + ' · ' + filtered.length + ' films';
@@ -225,42 +260,26 @@
     }
     rows.innerHTML = displayed.map(film => {
       const title = escapeHTML(film.title), url = /^https:\/\//.test(film.letterboxd_url || '') ? escapeHTML(film.letterboxd_url) : '';
-      const titleHTML = url ? `<a class="recs-title" href="${url}" target="_blank" rel="noopener noreferrer">${title}</a>` : `<span class="recs-title">${title}</span>`;
+      const titleHTML = url ? `<a class="recs-title" title="${title}" href="${url}" target="_blank" rel="noopener noreferrer">${title}</a>` : `<span class="recs-title" title="${title}">${title}</span>`;
       const score = sortValue(film, 'score');
-      const mainGenre = (film.genres || [])[0] || '';
-      const method = christmas() ? christmasMethod(film, availability, provider) : availability;
-      const providers = !christmas() && !method
-        ? ['stream', 'rent'].map(kind => {
-          const names = availableProviders(film, kind);
-          return names.length ? `<span>${kind === 'stream' ? 'Stream' : 'Rent'}: ${compactProviders(names, provider)}</span>` : '';
-        }).filter(Boolean).join('<br>')
-        : compactProviders(availableProviders(film, method), provider);
-      const providerCell = `<div class="recs-provider-list" data-label="Provider">${providers}</div>`;
-      const showtimesLink = () => `<a href="${escapeHTML(film.showtimes_url)}" target="_blank" rel="noopener noreferrer">Vancouver showtimes</a>`;
-      const status = christmas() ? (method === 'theatre' ? showtimesLink() : method || (film.streaming == null ? 'Unverified' : 'None listed'))
-        : availabilityType(film).map(kind => kind === 'theatre'
-          ? showtimesLink()
-          : kind).join('<br>');
+      const option = viewingOption(film, availability, provider);
+      const providerName = escapeHTML(option.provider);
+      const providerCell = `<span class="recs-provider-list" data-label="Provider" title="${providerName}">${providerName}</span>`;
+      const status = option.method === 'theatre'
+        ? `<a title="Vancouver showtimes" href="${escapeHTML(film.showtimes_url)}" target="_blank" rel="noopener noreferrer">Theatres</a>`
+        : option.method;
+      const languageText = escapeHTML(originalLanguage(film));
       const movementCell = christmas() ? '' : `<span data-label="Movement">${movement(film)}</span>`;
       const scoreHint = christmas() && film.own_rating ? ' title="Your Letterboxd rating"' : '';
-      return `<div class="recs-row"><span data-label="Rank">${Number(film.current_rank)}</span>${movementCell}<span data-label="Score"${scoreHint}>${Number.isFinite(score) ? score.toFixed(2) : '—'}</span><span data-label="Title">${titleHTML}</span><span data-label="Year">${film.year || '—'}</span><span data-label="Runtime">${film.runtime_minutes ? film.runtime_minutes + ' min' : '—'}</span><span data-label="Language">${escapeHTML(film.languages || '—')}</span><span class="recs-genres" data-label="Genre" data-genres="${escapeHTML((film.genres || []).join(', '))}">${escapeHTML(mainGenre)}</span>${providerCell}<span class="recs-availability" data-label="Availability">${status}</span></div>`;
+      return `<div class="recs-row"><span data-label="Rank">${Number(film.current_rank)}</span>${movementCell}<span data-label="Score"${scoreHint}>${Number.isFinite(score) ? score.toFixed(2) : '—'}</span><span data-label="Title">${titleHTML}</span><span data-label="Year">${film.year || '—'}</span><span data-label="Runtime">${film.runtime_minutes || '—'}</span><span data-label="Language" title="${languageText}">${languageText}</span><span class="recs-genres" data-label="Genre" data-genres="${escapeHTML((film.genres || []).join(', '))}">${escapeHTML(mainGenre(film))}</span>${providerCell}<span class="recs-availability" data-label="Availability">${status}</span></div>`;
     }).join('');
   };
 
-  const compactProviders = (names, selected) => {
-    const ordered = selected && names.includes(selected)
-      ? [selected, ...names.filter(name => name !== selected)]
-      : names;
-    const visible = escapeHTML(ordered.slice(0, 2).join(', '));
-    const more = ordered.slice(2);
-    if (!more.length) return visible;
-    return `${visible} <details class="recs-more-providers"><summary aria-label="Show ${more.length} more providers">+${more.length}</summary><span class="recs-provider-overflow">${escapeHTML(more.join(', '))}</span></details>`;
-  };
   const refreshProviders = () => {
     const selected = providerSelect.value;
-    const choices = [...new Set(data.films.flatMap(film => availableProviders(film, availabilitySelect.value)))].sort((a, b) => a.localeCompare(b));
+    const choices = orderedProviders([...new Set(data.films.flatMap(film => availableProviders(film, availabilitySelect.value)))], availabilitySelect.value);
     providerSelect.replaceChildren();
-    addOption(providerSelect, '', 'All providers');
+    addOption(providerSelect, '', 'All');
     choices.forEach(name => addOption(providerSelect, name, name));
     providerSelect.value = choices.includes(selected) ? selected : '';
   };
@@ -284,8 +303,8 @@
         if (!data.films.some(hasShowtimes)) availabilitySelect.querySelector('option[value="theatre"]').remove();
       }
       refreshProviders();
-      [...new Set(data.films.flatMap(film => film.genres || []))].sort().forEach(genre => addOption(genreSelect, genre, genre));
-      [...new Set(data.films.flatMap(languages))].sort().forEach(name => addOption(languageSelect, name, name));
+      [...new Set(data.films.flatMap(filmGenres))].sort().forEach(genre => addOption(genreSelect, genre, genre));
+      [...new Set(data.films.map(originalLanguage).filter(Boolean))].sort().forEach(name => addOption(languageSelect, name, name));
       render();
     })
     .catch(error => { updated.textContent = 'The latest recommendations could not be loaded.'; console.error(error); });
@@ -294,6 +313,7 @@
   titleSearchInput.addEventListener('input', render);
   maxRankInput.addEventListener('input', render);
   genreSelect.addEventListener('change', render);
+  animationSelect.addEventListener('change', render);
   minYearInput.addEventListener('input', render);
   maxRuntimeInput.addEventListener('input', render);
   languageSelect.addEventListener('change', render);
