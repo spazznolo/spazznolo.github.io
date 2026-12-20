@@ -1,0 +1,65 @@
+---
+title: "Sports research digest: December 20, 2026"
+date: 2026-12-20
+description: "Weekly notes on hockey and transferable sports research."
+toc: false
+format:
+  html:
+    include-in-header:
+      text: |
+        <meta name="robots" content="noindex, nofollow">
+---
+
+Sports research digest for December 20, 2026. Start with OOPSY’s forecast review. Its comparison with Steamer shows how little separates two competitive pitching models. This week’s six verified pieces cover projections, player value and tracking data. I found no new computer vision study I could verify for this issue.
+
+## Hockey
+
+### [NHL EDGE stats: Cole Hutson’s case for Calder Trophy](https://www.nhl.com/news/topic/nhl-edge/nhl-edge-stats-cole-hutson-washington-capitals-2026-27)
+
+**NHL.com · 2026-12-14 · public**
+
+Cole Hutson ranked in the 93rd percentile among defensemen for offensive zone time. His five-on-five offensive zone start percentage ranked even higher, in the 98th percentile.
+
+**Limitation:** Washington gives Hutson favorable starts. The tracking data alone cannot separate his contribution to offensive zone time from his deployment.
+
+### [NHL EDGE stats behind Stenberg’s early impact with Sharks](https://www.nhl.com/news/nhl-edge-stats-ivar-stenberg-san-jose-sharks-2026-27)
+
+**NHL.com · 2026-12-17 · public**
+
+Ivar Stenberg recorded 31 high-danger shots on goal, placing him in the 92nd percentile among forwards. San Jose ranked second in mid-range shots but last in mid-range shooting percentage at 8.3%.
+
+**Limitation:** The gap between shot volume and conversion leaves room for improvement. It does not establish how much the Sharks should improve.
+
+### [NHL EDGE stats for 2026 NHL Global Series Germany](https://www.nhl.com/news/nhl-edge-stats-global-series-germany-ottawa-senators-chicago-blackhawks-2026)
+
+**NHL.com · 2026-12-18 · public**
+
+Ottawa controlled 50.8% of five-on-five shot attempts against Chicago’s 45.0%. Chicago goalie Spencer Knight nevertheless led the league with 194 high-danger saves.
+
+**Limitation:** Save totals reward workload. Comparing Knight’s defensive value with other goalies requires accounting for the shots each faced.
+
+## Other sports and methods
+
+### [Reviewing OOPSY’s Sophomore Season](https://blogs.fangraphs.com/reviewing-oopsys-sophomore-season/)
+
+**FanGraphs · 2026-12-18 · public**
+
+OOPSY and Steamer produced nearly identical pitching forecasts in 2026. Their playing-time-weighted root mean squared errors for opponent weighted on-base average were .05213 and .05216, respectively. Steamer held a similarly narrow lead the previous year.
+
+**Limitation:** Weighting by actual playing time gives less influence to pitchers who lost their jobs or missed substantial time.
+
+### [The Perdometer Finds Its Class of 2027](https://blogs.fangraphs.com/the-perdometer-finds-its-class-of-2027/)
+
+**FanGraphs · 2026-12-17 · public**
+
+Michael Baumann screens for players whose defense and baserunning give them value while their contact skills suggest offensive upside. Sal Frelick made contact on 95.9% of swings inside the zone but hit only 26.2% of batted balls hard.
+
+**Limitation:** The screen identifies players who could benefit from more bat speed. It does not estimate their probability of gaining it.
+
+### [JAWS and the 2027 Hall of Fame Ballot: David Wright](https://blogs.fangraphs.com/jaws-and-the-2027-hall-of-fame-ballot-david-wright/)
+
+**FanGraphs · 2026-12-18 · public**
+
+David Wright finished 3.9 wins above replacement below the average Hall of Fame third baseman at his seven-year peak. His career deficit was 19.8 wins. The comparison shows how much career length changes his case.
+
+**Limitation:** JAWS gives credit for recorded production. It cannot estimate the value Wright would have accumulated without his injuries.
