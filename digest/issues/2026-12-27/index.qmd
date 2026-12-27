@@ -1,0 +1,65 @@
+---
+title: "Sports research digest: December 27, 2026"
+date: 2026-12-27
+description: "Weekly notes on hockey and transferable sports research."
+toc: false
+format:
+  html:
+    include-in-header:
+      text: |
+        <meta name="robots" content="noindex, nofollow">
+---
+
+Sports research digest for December 27, 2026. Start with Ben Clemens on Yordan Alvarez. His analysis shows how an expected-stat model can mistake omitted information for bad luck. Six public originals met the verification criteria. I found no recent computer vision paper I could verify for this edition.
+
+## Hockey
+
+### [NHL EDGE: Advanced stats standouts of 2026 calendar year](https://www.nhl.com/news/topic/nhl-edge/nhl-edge-stats-year-in-review-2026-advanced-stats-lineup)
+
+**NHL.com · 2026-12-26 · public**
+
+Ilya Sorokin led qualifying goalies with an .847 save percentage on high-danger shots. The comparison includes goalies who played at least 40 games in 2026.
+
+**Limitation:** The high-danger category groups shots of different difficulty. The ranking cannot separate goaltending from differences in shot quality within that category.
+
+### [Sabres vs. Devils | How to watch, lineup notes, and storylines](https://www.nhl.com/sabres/news/how-to-watch-sabres-devils-winning-streak-preview)
+
+**Buffalo Sabres · 2026-12-26 · public**
+
+Buffalo ranked fifth in five-on-five expected goal differential during its six-game winning streak at plus 3.65. The penalty kill stopped 16 of 17 opportunities.
+
+**Limitation:** Selecting games from a winning streak favors successful outcomes. The penalty kill faced too few opportunities to establish a new baseline.
+
+### [Canucks Return to Rogers Arena on Saturday Night to Face Sharks](https://www.nhl.com/canucks/news/canucks-return-to-rogers-arena-on-saturday-night-to-face-sharks)
+
+**Chris Faber, Vancouver Canucks · 2026-12-18 · public**
+
+Vancouver controlled 51.8% of five-on-five expected goals on a three-game California trip despite losing twice. With Kirill Kudryavtsev on the ice, Vancouver took 62.8% of the shots and outscored opponents 4–0.
+
+**Limitation:** Kudryavtsev played fewer than 53 five-on-five minutes. Those on-ice results cannot isolate his defensive contribution from his teammates or opponents.
+
+## Other sports and methods
+
+### [Yordan Alvarez, Luck, and Other Random Musings](https://blogs.fangraphs.com/yordan-alvarez-luck-and-other-random-musings/)
+
+**Ben Clemens, FanGraphs · 2026-12-22 · public**
+
+Clemens examines why Alvarez fell short of his expected production. A model that omits spray angle overestimates home runs to center field. Alvarez also left potential doubles on the table because of his limited speed.
+
+**Limitation:** The comparisons identify plausible sources of the shortfall. They cannot quantify how much of it will persist next season.
+
+### [2027 ZiPS Projections: Chicago Cubs](https://blogs.fangraphs.com/2027-zips-projections-chicago-cubs/)
+
+**Dan Szymborski, FanGraphs · 2026-12-23 · public**
+
+ZiPS projects nearly seven wins above replacement for Pete Crow-Armstrong after a season worth almost 11. Chicago also has the weakest projected bullpen among the 2026 playoff teams.
+
+**Limitation:** The projections depend on the current roster and assumed playing time. Bullpen acquisitions could materially change Chicago’s outlook.
+
+### [JAWS and the 2027 Hall of Fame Ballot: Ryan Zimmerman](https://blogs.fangraphs.com/jaws-and-the-2027-hall-of-fame-ballot-ryan-zimmerman/)
+
+**Jay Jaffe, FanGraphs · 2026-12-23 · public**
+
+Zimmerman accumulated 40.1 career WAR against 68.9 for the average Hall of Fame third baseman. His peak WAR also fell short, at 31.2 against 43.4. The gap extends beyond career length.
+
+**Limitation:** The comparison uses Baseball Reference WAR. A different measure of defensive value could change Zimmerman’s estimated peak.
