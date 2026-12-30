@@ -28,7 +28,4 @@ format:
 - [Film recommendations](/projects/letterboxd-recs/)
   A recommendation model built on Letterboxd ratings. · [Christmas edition](/projects/letterboxd-christmas-recs/)
 
-::: {.home-archive}
-[Earlier work](/archive/)
-:::
 :::
