@@ -42,15 +42,15 @@ test('homepage presentation is retained without header links', async ({ page }) 
   await expect(page.locator('nav .navbar-nav .nav-link')).toHaveCount(0);
   await expect(page.locator('.navbar-brand')).toHaveCount(0);
   await expect(page.locator('.quarto-color-scheme-toggle')).toHaveCount(0);
-  await expect(page.locator('body')).toHaveCSS('font-family', /Source Code Pro/);
+  await expect(page.locator('body')).toHaveCSS('font-family', /IBM Plex Mono/);
 });
 
 for (const width of [320, 1440]) {
-  test(`body type scale stays at 13px at ${width}px`, async ({ page }) => {
+  test(`body type scale stays at 14px at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    await expect(page.locator('html')).toHaveCSS('font-size', '13px');
-    await expect(page.locator('body')).toHaveCSS('font-size', '13px');
+    await expect(page.locator('html')).toHaveCSS('font-size', '14px');
+    await expect(page.locator('body')).toHaveCSS('font-size', '14px');
   });
 }
 
@@ -70,8 +70,8 @@ test('homepage starts with the approved image', async ({ page }) => {
 
 test('homepage research descriptions sit below their titles', async ({ page }) => {
   await page.goto('/');
-  for (const title of ['Goalie Performance', 'Pick Probability']) {
-    const link = page.locator('#research').getByRole('link', { name: title, exact: true });
+  for (const title of ['Goalie performance', 'NHL pick probability']) {
+    const link = page.locator('#work').getByRole('link', { name: title, exact: true });
     await expect(link).toHaveCSS('display', 'block');
   }
 });
@@ -87,13 +87,13 @@ test('top navigation exposes no destinations', async ({ page }) => {
   await expect(nav.getByRole('link', { name: /LinkedIn|Twitter/i })).toHaveCount(0);
 });
 
-test('GitHub is linked from the homepage body', async ({ page }) => {
+test('homepage has a single work list and an archive link', async ({ page }) => {
   await page.goto('/');
-  const github = page.locator('main').getByRole('link', { name: 'GitHub', exact: true });
-  await github.focus();
-  await expect(github).toBeFocused();
-  await expect(github).toHaveCSS('outline-style', /solid|auto/);
-  await expect(github).toHaveAttribute('href', 'https://github.com/spazznolo');
+  await expect(page.locator('.home-name')).toHaveText('Jeremie Spagnolo');
+  await expect(page.locator('.home-stream section.level2')).toHaveCount(1);
+  await expect(page.locator('#work > ul > li')).toHaveCount(5);
+  await expect(page.getByRole('link', { name: 'Earlier work' })).toBeVisible();
+  await expect(page.locator('#listing-recent-writing')).toHaveCount(0);
 });
 
 for (const path of ['/research/goalie-performance/', '/goalies/consistency/']) {
@@ -104,35 +104,10 @@ for (const path of ['/research/goalie-performance/', '/goalies/consistency/']) {
   });
 }
 
-test('recent writing uses readable stacked rows at 320px', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 900 });
-  await page.goto('/');
-  const listing = page.locator('#listing-recent-writing');
-  const table = listing.locator('table');
-  await expect(table.locator('thead th')).toHaveCount(3);
-  const row = table.locator('tbody tr').first();
-  await expect(row).toHaveCSS('display', 'block');
-  await expect(row.locator('td').first()).toHaveCSS('display', 'grid');
-  await expect(row.locator('.listing-title')).toContainText('WTA Rankings');
-  const titleBox = await row.locator('.listing-title').boundingBox();
-  expect(titleBox?.width ?? 0).toBeGreaterThan(140);
-  await expect(row.locator('.listing-categories')).toHaveCount(0);
-  await expect(row).toHaveCSS('border-style', 'none');
-  const labels = await page.evaluate(() =>
-    [...document.querySelectorAll('#listing-recent-writing tbody tr:first-child td')].map((cell) =>
-      getComputedStyle(cell, '::before').content,
-    ),
-  );
-  expect(labels).toEqual(['"Date"', '"Title"', '"Reading time"']);
-});
-
-test('recent writing gives the title column most of the desktop width', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
-  const widths = await page.locator('#listing-recent-writing thead th').evaluateAll((cells) =>
-    cells.map((cell) => cell.getBoundingClientRect().width),
-  );
-  expect(widths[1]).toBeGreaterThan(widths[0] + widths[2]);
+test('earlier notes are accessible in the archive', async ({ page }) => {
+  await page.goto('/archive/');
+  await expect(page.getByRole('link', {name:'Post-regulation'})).toBeVisible();
+  await expect(page.getByRole('link', {name:'Goalie Consistency'})).toBeVisible();
 });
 
 test('homepage framing is restrained and the decorative image has no caption', async ({ page }) => {
@@ -149,8 +124,8 @@ test('homepage framing is restrained and the decorative image has no caption', a
 
 test('homepage section labels use the compact type scale', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Research', exact: true })).toHaveCSS('font-size', '9.75px');
-  await expect(page.getByRole('heading', { name: 'Recent writing' })).toHaveCSS('font-size', '9.75px');
+  await expect(page.getByRole('heading', { name: 'Work', exact: true })).toHaveCSS('font-size', '12.88px');
+  await expect(page.getByRole('heading', { name: 'Recent writing' })).toHaveCount(0);
 });
 
 test('article section headings use the smaller reading hierarchy', async ({ page }) => {

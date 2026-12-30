@@ -1,6 +1,7 @@
 project:
   type: website
   output-dir: _site
+  post-render: python3 scripts/preserve_home_feed.py
   resources:
     - figs/**
     - assets/data/**
@@ -24,7 +25,7 @@ project:
 website:
   title: "jeremie.spagnolo"
   site-url: "https://spazznolo.github.io"
-  description: "Sports statistics, applied modeling, and research notes by Jeremie Spagnolo."
+  description: "Independent research and projects by Jeremie Spagnolo."
   google-analytics: "G-DGRHZS5DNM"
   open-graph: true
   search: false

@@ -4,7 +4,10 @@ description: "Earlier sports statistics posts, preserved in their original conte
 toc: false
 listing:
   id: archive-list
-  contents: "../20*/**/*.qmd"
+  contents:
+    - "../20*/**/*.qmd"
+    - "../post-regulation/index.qmd"
+    - "../goalies/consistency/index.qmd"
   sort: "date desc"
   type: table
   fields: [date, title, reading-time]
@@ -13,7 +16,7 @@ listing:
   page-size: 30
 ---
 
-The archive preserves earlier work that has not been folded into a consolidated article.
+Earlier experiments and notes, kept in their original context.
 
 ::: {#archive-list}
 :::

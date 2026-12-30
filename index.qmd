@@ -1,28 +1,11 @@
 ---
 title: "Home"
-description: "Sports statistics by Jeremie Spagnolo."
+description: "Independent research and projects by Jeremie Spagnolo."
 toc: false
 page-layout: full
 format:
   html:
     title-block: false
-listing:
-  id: recent-writing
-  contents:
-    - "research/goalie-performance/index.qmd"
-    - "research/nhl-pick-probability/index.qmd"
-    - "tennis/model/index.qmd"
-    - "tennis/tracking/index.qmd"
-    - "post-regulation/index.qmd"
-    - "goalies/consistency/index.qmd"
-    - "posts/**/index.qmd"
-  sort: "date desc"
-  type: table
-  fields: [date, title, reading-time]
-  sort-ui: false
-  filter-ui: false
-  page-size: 1000
-  feed: true
 ---
 
 ::: {.home-stream}
@@ -30,30 +13,22 @@ listing:
 ![](/figs/fifty-four.png){alt=""}
 :::
 
-::: {.home-about}
-This blog is an outlet for ideas which naturally interest me. The research aims to be rigorous; shorter notes stay closer to the back-of-the-napkin spirit of [Tom Tango](http://www.tangotiger.com/index.php). Research and projects are collected below, with smaller notes appearing chronologically at the bottom. Much of the code which generates these posts is available on [GitHub](https://github.com/spazznolo).
-:::
+<h1 class="home-name">Jeremie Spagnolo</h1>
 
-## Research
+## Work
 
-- [Pick Probability](/research/nhl-pick-probability/)
-  Building a probability-based drafting strategy from public draft rankings.
-- [Goalie Performance](/research/goalie-performance/)
-  Estimating NHL goalie performance with empirical Bayes.
+- [Tennis tracking](/tennis/tracking/)
+  Measuring tennis from ordinary broadcast video.
+- [WTA rankings](/tennis/rankings/)
+  Estimating player strength from market prices. Updated weekly. · [Model](/tennis/model/)
+- [NHL pick probability](/research/nhl-pick-probability/)
+  Estimating who will be available at each draft pick, and what that means for drafting strategy.
+- [Goalie performance](/research/goalie-performance/)
+  Estimating goaltending ability when shots differ in difficulty and goalies differ in experience.
+- [Film recommendations](/projects/letterboxd-recs/)
+  A recommendation model built on Letterboxd ratings. · [Christmas edition](/projects/letterboxd-christmas-recs/)
 
-## Projects
-
-- [WTA Rankings](/tennis/rankings/)
-  WTA player ratings derived from betting markets, updated weekly. · [Notes on the model](/tennis/model/)
-- [Letterboxd Recs](/projects/letterboxd-recs/)
-  Film recommendations using taste similarity to a curated user group, updated weekly.
-- [Letterboxd Christmas Recs](/projects/letterboxd-christmas-recs/)
-  Personalized Christmas movie rankings with Canadian streaming and rental options.
-- [Extracting Structured Data from Tennis Broadcasts](/tennis/tracking/)
-  Processing broadcast video to generate frame, event, and point-level data.
-
-## Recent writing
-
-::: {#recent-writing}
+::: {.home-archive}
+[Earlier work](/archive/)
 :::
 :::

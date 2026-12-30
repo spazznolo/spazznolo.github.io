@@ -18,14 +18,32 @@ class RenderedSiteSmokeTest(unittest.TestCase):
 
     def test_homepage_keeps_approved_copy(self):
         html = (SITE / "index.html").read_text(encoding="utf-8")
-        self.assertIn('data-anchor-id="research">Research</h2>', html)
+        self.assertIn('data-anchor-id="work">Work</h2>', html)
         self.assertIn("fifty-four.png", html)
+        self.assertRegex(html, r'class="home-name">\s*Jeremie Spagnolo\s*</h1>')
+        for label in ("Tennis tracking", "WTA rankings", "NHL pick probability",
+                      "Goalie performance", "Film recommendations", "Earlier work"):
+            self.assertIn(label, html)
+        self.assertNotIn("Recent writing", html)
+        self.assertNotIn('id="listing-recent-writing"', html)
+        self.assertNotIn("Post-regulation", html)
+        self.assertNotIn("Goalie Consistency", html)
+        self.assertNotIn('class="home-about"', html)
+        self.assertNotIn("quarto-color-scheme-toggle", html)
+
+    def test_archive_keeps_earlier_notes(self):
+        html = (SITE / "archive" / "index.html").read_text(encoding="utf-8")
         self.assertIn("Post-regulation", html)
         self.assertIn("Goalie Consistency", html)
-        self.assertIn("Extracting Structured Data from Tennis Broadcasts", html)
-        self.assertIn('href="https://github.com/spazznolo"', html)
-        self.assertNotIn("Browse all research and the historical archive", html)
-        self.assertNotIn("quarto-color-scheme-toggle", html)
+
+    def test_original_feed_uses_same_articles(self):
+        import xml.etree.ElementTree as ET
+        feed = ET.parse(SITE / "index.xml")
+        items = {item.findtext("title") for item in feed.findall(".//item")}
+        self.assertIn("WTA Rankings", items)
+        self.assertIn("NHL Pick Probability", items)
+        self.assertIn("Goalie Performance", items)
+        self.assertIn("Extracting Structured Data from Tennis Broadcasts", items)
 
     def test_discovery_outputs_exist(self):
         required = [
