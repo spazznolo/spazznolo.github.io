@@ -20,7 +20,7 @@ class RenderedSiteSmokeTest(unittest.TestCase):
         html = (SITE / "index.html").read_text(encoding="utf-8")
         self.assertIn('data-anchor-id="work">Work</h2>', html)
         self.assertIn("fifty-four.png", html)
-        self.assertRegex(html, r'class="home-name">\s*Jeremie Spagnolo\s*</h1>')
+        self.assertNotIn('class="home-name"', html)
         for label in ("Tennis tracking", "WTA rankings", "NHL pick probability",
                       "Goalie performance", "Film recommendations"):
             self.assertIn(label, html)

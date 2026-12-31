@@ -89,7 +89,7 @@ test('top navigation exposes no destinations', async ({ page }) => {
 
 test('homepage has a single work list without an archive link', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.home-name')).toHaveText('Jeremie Spagnolo');
+  await expect(page.locator('.home-name')).toHaveCount(0);
   await expect(page.locator('.home-stream section.level2')).toHaveCount(1);
   await expect(page.locator('#work > ul > li')).toHaveCount(5);
   await expect(page.getByRole('link', { name: 'Earlier work' })).toHaveCount(0);

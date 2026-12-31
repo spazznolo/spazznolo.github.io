@@ -13,8 +13,6 @@ format:
 ![](/figs/fifty-four.png){alt=""}
 :::
 
-<h1 class="home-name">Jeremie Spagnolo</h1>
-
 ## Work
 
 - [Tennis tracking](/tennis/tracking/)
